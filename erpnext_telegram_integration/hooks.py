@@ -1,25 +1,15 @@
+# -*- coding: utf-8 -*-
+from __future__ import unicode_literals
+from . import __version__ as app_version
+
 app_name = "erpnext_telegram_integration"
 app_title = "Erpnext Telegram Integration"
-app_publisher = "alibajwa007"
-app_description = "Erpnext Telegram Integration"
-app_email = "babargoraya878@gmail.com"
-app_license = "mit"
-
-# Apps
-# ------------------
-
-# required_apps = []
-
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "erpnext_telegram_integration",
-# 		"logo": "/assets/erpnext_telegram_integration/logo.png",
-# 		"title": "Erpnext Telegram Integration",
-# 		"route": "/erpnext_telegram_integration",
-# 		"has_permission": "erpnext_telegram_integration.api.permission.has_app_permission"
-# 	}
-# ]
+app_publisher = "Youssef Restom"
+app_description = "Telegram Integration For Frappe - Erpnext"
+app_icon = "octicon octicon-file-directory"
+app_color = "grey"
+app_email = "youssef@totrox.com"
+app_license = "MIT"
 
 # Includes in <head>
 # ------------------
@@ -27,31 +17,22 @@ app_license = "mit"
 # include js, css files in header of desk.html
 # app_include_css = "/assets/erpnext_telegram_integration/css/erpnext_telegram_integration.css"
 # app_include_js = "/assets/erpnext_telegram_integration/js/erpnext_telegram_integration.js"
+app_include_js = ["erpnext_telegram_integration.bundle.js"]
+
 
 # include js, css files in header of web template
 # web_include_css = "/assets/erpnext_telegram_integration/css/erpnext_telegram_integration.css"
 # web_include_js = "/assets/erpnext_telegram_integration/js/erpnext_telegram_integration.js"
-
-# include custom scss in every website theme (without file extension ".scss")
-# website_theme_scss = "erpnext_telegram_integration/public/scss/website"
-
-# include js, css files in header of web form
-# webform_include_js = {"doctype": "public/js/doctype.js"}
-# webform_include_css = {"doctype": "public/css/doctype.css"}
 
 # include js in page
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
+## doctype_js = {"Quote" : "public/js/send_to_telegram.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
-
-# Svg Icons
-# ------------------
-# include app icons in desk
-# app_include_icons = "erpnext_telegram_integration/public/icons.svg"
 
 # Home Pages
 # ----------
@@ -64,48 +45,20 @@ app_license = "mit"
 # 	"Role": "home_page"
 # }
 
+# Website user home page (by function)
+# get_website_user_home_page = "erpnext_telegram_integration.utils.get_home_page"
+
 # Generators
 # ----------
 
 # automatically create page for each record of this doctype
 # website_generators = ["Web Page"]
 
-# Jinja
-# ----------
-
-# add methods and filters to jinja environment
-# jinja = {
-# 	"methods": "erpnext_telegram_integration.utils.jinja_methods",
-# 	"filters": "erpnext_telegram_integration.utils.jinja_filters"
-# }
-
 # Installation
 # ------------
 
 # before_install = "erpnext_telegram_integration.install.before_install"
 # after_install = "erpnext_telegram_integration.install.after_install"
-
-# Uninstallation
-# ------------
-
-# before_uninstall = "erpnext_telegram_integration.uninstall.before_uninstall"
-# after_uninstall = "erpnext_telegram_integration.uninstall.after_uninstall"
-
-# Integration Setup
-# ------------------
-# To set up dependencies/integrations with other apps
-# Name of the app being installed is passed as an argument
-
-# before_app_install = "erpnext_telegram_integration.utils.before_app_install"
-# after_app_install = "erpnext_telegram_integration.utils.after_app_install"
-
-# Integration Cleanup
-# -------------------
-# To clean up dependencies/integrations with other apps
-# Name of the app being uninstalled is passed as an argument
-
-# before_app_uninstall = "erpnext_telegram_integration.utils.before_app_uninstall"
-# after_app_uninstall = "erpnext_telegram_integration.utils.after_app_uninstall"
 
 # Desk Notifications
 # ------------------
@@ -125,14 +78,6 @@ app_license = "mit"
 # 	"Event": "frappe.desk.doctype.event.event.has_permission",
 # }
 
-# DocType Class
-# ---------------
-# Override standard doctype classes
-
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
-
 # Document Events
 # ---------------
 # Hook on document methods and events
@@ -144,27 +89,96 @@ app_license = "mit"
 # 		"on_trash": "method"
 # 	}
 # }
-
+doc_events = {
+	"*": {
+		"validate": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"onload": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"before_insert": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"after_insert": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"before_naming": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"before_change": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"before_update_after_submit": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"before_validate": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"before_save": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"autoname": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"on_update": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"on_cancel": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"on_trash": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"on_submit": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"on_update_after_submit": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+		"on_change": [
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.run_telegram_notifications",
+			"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.run_sms_notifications",
+		],
+	},
+}
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"erpnext_telegram_integration.tasks.all"
-# 	],
-# 	"daily": [
-# 		"erpnext_telegram_integration.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"erpnext_telegram_integration.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"erpnext_telegram_integration.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"erpnext_telegram_integration.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	# 	"all": [
+	# 		"erpnext_telegram_integration.tasks.all"
+	# 	],
+	"daily": [
+		"erpnext_telegram_integration.erpnext_telegram_integration.doctype.telegram_notification.telegram_notification.trigger_daily_alerts",
+		"erpnext_telegram_integration.erpnext_telegram_integration.doctype.sms_notification.sms_notification.trigger_daily_alerts",
+		"erpnext_telegram_integration.extra_notifications.doctype.date_notification.date_notification.trigger_daily_alerts",
+	],
+	# "hourly": [
+	# 	"erpnext_telegram_integration.extra_notifications.doctype.date_notification.date_notification.trigger_daily_alerts",
+	# ],
+	# 	"weekly": [
+	# 		"erpnext_telegram_integration.tasks.weekly"
+	# 	]
+	# 	"monthly": [
+	# 		"erpnext_telegram_integration.tasks.monthly"
+	# 	]
+}
 
 # Testing
 # -------
@@ -184,61 +198,3 @@ app_license = "mit"
 # override_doctype_dashboards = {
 # 	"Task": "erpnext_telegram_integration.task.get_dashboard_data"
 # }
-
-# exempt linked doctypes from being automatically cancelled
-#
-# auto_cancel_exempted_doctypes = ["Auto Repeat"]
-
-# Ignore links to specified DocTypes when deleting documents
-# -----------------------------------------------------------
-
-# ignore_links_on_delete = ["Communication", "ToDo"]
-
-# Request Events
-# ----------------
-# before_request = ["erpnext_telegram_integration.utils.before_request"]
-# after_request = ["erpnext_telegram_integration.utils.after_request"]
-
-# Job Events
-# ----------
-# before_job = ["erpnext_telegram_integration.utils.before_job"]
-# after_job = ["erpnext_telegram_integration.utils.after_job"]
-
-# User Data Protection
-# --------------------
-
-# user_data_fields = [
-# 	{
-# 		"doctype": "{doctype_1}",
-# 		"filter_by": "{filter_by}",
-# 		"redact_fields": ["{field_1}", "{field_2}"],
-# 		"partial": 1,
-# 	},
-# 	{
-# 		"doctype": "{doctype_2}",
-# 		"filter_by": "{filter_by}",
-# 		"partial": 1,
-# 	},
-# 	{
-# 		"doctype": "{doctype_3}",
-# 		"strict": False,
-# 	},
-# 	{
-# 		"doctype": "{doctype_4}"
-# 	}
-# ]
-
-# Authentication and authorization
-# --------------------------------
-
-# auth_hooks = [
-# 	"erpnext_telegram_integration.auth.validate"
-# ]
-
-# Automatically update python controller files with type annotations for this app.
-# export_python_type_annotations = True
-
-# default_log_clearing_doctypes = {
-# 	"Logging DocType Name": 30  # days to retain logs
-# }
-
